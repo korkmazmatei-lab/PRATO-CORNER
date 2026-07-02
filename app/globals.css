@@ -1,0 +1,208 @@
+@import "tailwindcss";
+
+@theme {
+  --color-base:    #1D1A17;
+  --color-gold:    #C9A256;
+  --color-on-dark: #ECE7DF;
+  --color-muted:   #8A7A6A;
+  --color-dim:     #55483C;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: #1D1A17;
+  color: #ECE7DF;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Primary button — matte gold, no shimmer ──── */
+.btn-gold {
+  background: #C9A256;
+  color: #1D1A17;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+.btn-gold:hover  { background: #D4AF6A; transform: translateY(-1px); }
+.btn-gold:active { transform: translateY(0); }
+
+/* ── Outline button — no glow ─────────────────── */
+.btn-outline {
+  border: 1px solid rgba(201,162,86,0.45);
+  color: #C9A256;
+  transition: border-color 0.3s ease, background 0.3s ease, transform 0.2s ease;
+}
+.btn-outline:hover {
+  border-color: #C9A256;
+  background: rgba(201,162,86,0.05);
+  transform: translateY(-1px);
+}
+.btn-outline:active { transform: translateY(0); }
+
+/* ── Menu item dot leader ──────────────────────── */
+.leader {
+  flex: 1;
+  border-bottom: 1px dotted rgba(201,162,86,0.18);
+  margin: 0 10px;
+  align-self: flex-end;
+  margin-bottom: 5px;
+}
+
+/* ── Underline input ───────────────────────────── */
+.inp {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(201,162,86,0.18);
+  outline: none;
+  color: #ECE7DF;
+  padding: 10px 0;
+  width: 100%;
+  transition: border-color 0.3s ease;
+}
+.inp:focus { border-color: #C9A256; }
+.inp::placeholder { color: #55483C; }
+
+/* ── Scrollbar hide ────────────────────────────── */
+.no-sb::-webkit-scrollbar { display: none; }
+.no-sb { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* ── Social icon links ─────────────────────────── */
+.social-icon {
+  display: inline-flex;
+  align-items: center;
+  color: #C8A45A;
+  transition: color 0.25s ease, transform 0.25s ease, filter 0.25s ease;
+}
+.social-icon:hover {
+  color: #D4AF37;
+  transform: scale(1.1);
+  filter: drop-shadow(0 0 6px rgba(212, 175, 55, 0.35));
+}
+
+/* ══ Baroque Picture Frame ══════════════════════════════════════════ */
+
+.baroque-frame {
+  position: relative;
+  border: 1.5px solid transparent;
+  background:
+    linear-gradient(#1D1A17, #1D1A17) padding-box,
+    linear-gradient(
+      135deg,
+      #7A5A25 0%,
+      #C8A45A 12%,
+      #D4AF37 28%,
+      #C8A45A 44%,
+      #7A5A25 50%,
+      #C8A45A 56%,
+      #D4AF37 72%,
+      #C8A45A 88%,
+      #7A5A25 100%
+    ) border-box;
+  box-shadow:
+    0 0 0 1px rgba(122, 90, 37, 0.22),
+    0 0 20px rgba(200, 164, 90, 0.06),
+    0 0 60px rgba(200, 164, 90, 0.02),
+    inset 0 2px 32px rgba(0, 0, 0, 0.50),
+    inset 0 -2px 20px rgba(0, 0, 0, 0.28),
+    inset 0 0 10px rgba(200, 164, 90, 0.035);
+}
+
+.baroque-frame::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 0.5px solid rgba(200, 164, 90, 0.15);
+  pointer-events: none;
+}
+
+.baroque-frame::after {
+  content: '';
+  position: absolute;
+  inset: 9px;
+  border: 0.5px solid rgba(122, 90, 37, 0.1);
+  pointer-events: none;
+}
+
+/* ── Corner ornaments ──────────────────────────────── */
+
+.bfc {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  pointer-events: none;
+  z-index: 2;
+}
+.bfc-tl { top: -1.5px;    left:  -1.5px; }
+.bfc-tr { top: -1.5px;    right: -1.5px; }
+.bfc-bl { bottom: -1.5px; left:  -1.5px; }
+.bfc-br { bottom: -1.5px; right: -1.5px; }
+
+.bfc::before { content: ''; position: absolute; height: 2.5px; width: 28px; }
+.bfc::after  { content: ''; position: absolute; width: 2.5px;  height: 28px; }
+
+.bfc-tl::before { top: 0; left: 0;
+  background: linear-gradient(90deg,  #D4AF37, #C8A45A 55%, rgba(200,164,90,0.15)); }
+.bfc-tl::after  { top: 0; left: 0;
+  background: linear-gradient(180deg, #D4AF37, #C8A45A 55%, rgba(200,164,90,0.15)); }
+
+.bfc-tr::before { top: 0; right: 0; left: auto;
+  background: linear-gradient(270deg, #D4AF37, #C8A45A 55%, rgba(200,164,90,0.15)); }
+.bfc-tr::after  { top: 0; right: 0; left: auto;
+  background: linear-gradient(180deg, #D4AF37, #C8A45A 55%, rgba(200,164,90,0.15)); }
+
+.bfc-bl::before { bottom: 0; top: auto; left: 0;
+  background: linear-gradient(90deg, #D4AF37, #C8A45A 55%, rgba(200,164,90,0.15)); }
+.bfc-bl::after  { bottom: 0; top: auto; left: 0;
+  background: linear-gradient(0deg,  #D4AF37, #C8A45A 55%, rgba(200,164,90,0.15)); }
+
+.bfc-br::before { bottom: 0; top: auto; right: 0; left: auto;
+  background: linear-gradient(270deg, #D4AF37, #C8A45A 55%, rgba(200,164,90,0.15)); }
+.bfc-br::after  { bottom: 0; top: auto; right: 0; left: auto;
+  background: linear-gradient(0deg,   #D4AF37, #C8A45A 55%, rgba(200,164,90,0.15)); }
+
+/* ── Center edge ornaments ─────────────────────────── */
+
+.bfo {
+  position: absolute;
+  left: 50%;
+  z-index: 3;
+  pointer-events: none;
+  width: 64px;
+  height: 10px;
+  background: #1D1A17;
+}
+.bfo-t { top: 0;    transform: translateX(-50%) translateY(-50%); }
+.bfo-b { bottom: 0; transform: translateX(-50%) translateY(50%); }
+
+.bfo::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  transform: translateY(-50%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(200, 164, 90, 0.3) 18%,
+    #C8A45A 42%,
+    #D4AF37 50%,
+    #C8A45A 58%,
+    rgba(200, 164, 90, 0.3) 82%,
+    transparent
+  );
+}
+
+.bfo::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  transform: translate(-50%, -50%) rotate(45deg);
+  background: linear-gradient(135deg, #D4AF37, #C8A45A);
+  box-shadow: 0 0 4px rgba(212, 175, 55, 0.3);
+}
